@@ -2,8 +2,8 @@
  * An Enum defining the possible visibility values
  */
 export enum SubmissionVisibilityValue {
-  ReadOnly = 'read-only',
-  Hidden = 'hidden'
+  ReadOnly = 'READONLY',
+  Hidden = 'HIDDEN'
 }
 
 /**

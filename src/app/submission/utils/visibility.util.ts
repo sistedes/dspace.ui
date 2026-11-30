@@ -29,8 +29,19 @@ export class SubmissionVisibility {
    */
   public static isReadOnly(visibility: SubmissionVisibilityType, scope: SubmissionScopeType): boolean {
     return isNotEmpty(visibility)
-      && visibility.hasOwnProperty(scope)
-      && visibility[scope] === SubmissionVisibilityValue.ReadOnly;
+      && (
+        (
+          scope === SubmissionScopeType.WorkspaceItem
+          && visibility.hasOwnProperty('main')
+          && visibility.main === SubmissionVisibilityValue.ReadOnly
+        )
+        ||
+        (
+          scope === SubmissionScopeType.WorkflowItem
+          && visibility.hasOwnProperty('other')
+          && visibility.other === SubmissionVisibilityValue.ReadOnly
+        )
+      );
   }
 
   /**
